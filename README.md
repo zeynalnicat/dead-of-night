@@ -7,6 +7,8 @@ The map is a set of large connected rooms with pillars and wide doorways, genera
 Your goal
 Find the robber and catch him with a rope before the timer runs out. The rope only works when he is close and in your line of sight.
 
+Go and find that mf robber: https://dead-of-night-nine.vercel.app/
+
 The characters
 
 Police (you): move with WASD or the arrow keys, and hold Shift to sprint. Sprinting is faster and drains energy, but it is loud.
