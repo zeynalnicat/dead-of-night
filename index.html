@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Dead of Night</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -10,7 +10,16 @@
 box-sizing:border-box}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:var(--ink);color:var(--txt);font-family:Barlow,system-ui,sans-serif;overflow:hidden}
-#c{position:fixed;inset:0;display:block}#mm{display:block;width:220px;height:166px;border-radius:16px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(8px)}.left{display:grid;gap:10px}
+#c{position:fixed;inset:0;display:block}#mm{display:block;width:220px;height:166px;border-radius:16px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(8px)}.left{display:grid;gap:10px}html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.th{display:none}
+#tc{display:none;position:fixed;inset:auto 0 0 0;height:0;z-index:6;pointer-events:none;visibility:hidden}
+#joy{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:120px;height:120px;border-radius:50%;background:var(--panel);border:1px solid var(--line);pointer-events:auto;touch-action:none}
+#nub{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,194,102,.55);pointer-events:none}
+#btns{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(2,58px);gap:10px;pointer-events:auto}
+#btns button{width:58px;height:58px;padding:0;font-size:15px;border-radius:50%;background:var(--panel);color:var(--txt);border:1px solid var(--line);touch-action:none}
+#btns button:first-child{background:var(--amber);color:#1a1205}
+@media (pointer:coarse){#tc{display:block}.keys{display:none}.th{display:block}}
+@media (pointer:coarse) and (orientation:portrait){.slots{bottom:calc(160px + env(safe-area-inset-bottom,0px))}#toast{bottom:250px}}
 .hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 0;pointer-events:none}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(8px);padding:10px 14px}
 .stats{display:grid;gap:8px;width:210px}
@@ -28,9 +37,9 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--txt);font-famil
 .slot small{position:absolute;bottom:4px;font-size:10px;color:var(--dim)}
 #toast{position:fixed;left:50%;bottom:120px;transform:translate(-50%,8px);opacity:0;transition:.2s;padding:9px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:14px;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-.ov{position:fixed;inset:0;display:grid;place-items:center;background:rgba(3,5,8,.72);backdrop-filter:blur(6px);padding:20px;z-index:5}
+.ov{position:fixed;inset:0;display:flex;overflow-y:auto;background:rgba(3,5,8,.72);backdrop-filter:blur(6px);padding:16px;z-index:5}
 .ov.off{display:none}
-.card{width:min(520px,100%);padding:34px 34px 30px;border-radius:22px;background:rgba(14,18,26,.92);border:1px solid var(--line)}
+.card{margin:auto;width:min(520px,100%);padding:34px 34px 30px;border-radius:22px;background:rgba(14,18,26,.92);border:1px solid var(--line)}
 h1{font:700 58px/.95 "Barlow Condensed",sans-serif;margin:0 0 12px;letter-spacing:.01em}
 .card p{margin:0 0 20px;color:var(--dim);line-height:1.5;max-width:46ch}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px;margin-bottom:22px}
@@ -38,7 +47,7 @@ h1{font:700 58px/.95 "Barlow Condensed",sans-serif;margin:0 0 12px;letter-spacin
 button{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.04em;background:var(--amber);color:#1a1205;border:0;border-radius:12px;padding:13px 28px;cursor:pointer;transition:transform .12s,box-shadow .12s}
 button:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,194,102,.3)}
 button:focus-visible{outline:2px solid #fff;outline-offset:3px}.dif{display:flex;gap:8px;margin-bottom:16px}.dif button{font-size:16px;padding:7px 16px;background:rgba(255,255,255,.08);color:var(--txt)}.dif button.on{background:var(--amber);color:#1a1205}
-@media (max-width:600px){#mm{width:140px;height:106px}.obj{display:none}.stats{width:150px}h1{font-size:46px}.slot{width:60px;height:60px}}
+@media (max-width:600px){#mm{width:140px;height:106px}.obj{display:none}.stats{width:150px}h1{font-size:40px}.slot{width:60px;height:60px}.card{padding:22px 20px}.keys{font-size:12px;gap:5px 10px;margin-bottom:14px}.card p{margin-bottom:12px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -56,11 +65,13 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}.dif{display:flex
 </div>
 <div class="slots" id="slots"></div>
 <div id="toast"></div>
+<div id="tc"><div id="joy"><i id="nub"></i></div><div id="btns"><button data-k=" ">USE</button><button data-k="shift">RUN</button><button data-k="f">🔦</button><button data-k="escape">⏸</button></div></div>
 <div class="ov off" id="pz"><div class="card"><h1>Paused</h1><p>Press Esc to resume. Press M to mute or unmute sound.</p></div></div>
 <div class="ov" id="menu">
   <div class="card">
     <h1 id="ttl">Dead of Night</h1>
     <p id="msg">A robber is loose in a dark maze. Only your flashlight shows the way, and a tiger prowls the corridors. It doesn’t pick sides.</p>
+    <p class="th">Left thumb moves. Use the round buttons for USE, RUN (hold), flashlight and pause. Tap a slot to select an item, tap it again to use it.</p>
     <div class="keys" id="keys">
       <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><span>Move. Standing still restores a little energy.</span>
       <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span><span>Select an inventory slot</span>
@@ -181,6 +192,14 @@ addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[{arrowup:'w',arrow
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 function start(){tone(300,.05,'sine',.001);if(AC)AC.resume();newGame();state='play';$('menu').classList.add('off')}
 $('go').onclick=start;
+const joy=$('joy'),nub=$('nub'),bt=$('btns');
+function jm(e){const r=joy.getBoundingClientRect(),x=(e.clientX-r.left-60)/60,y=(e.clientY-r.top-60)/60,l=Math.hypot(x,y)||1,c=Math.min(1,l),nx=x/l*c,ny=y/l*c;nub.style.transform=`translate(${nx*35}px,${ny*35}px)`;keys.a=nx<-.35;keys.d=nx>.35;keys.w=ny<-.35;keys.s=ny>.35}
+joy.onpointerdown=e=>{joy.setPointerCapture(e.pointerId);jm(e)};joy.onpointermove=e=>{if(e.buttons||e.pressure)jm(e)};
+joy.onpointerup=joy.onpointercancel=()=>{nub.style.transform='';keys.a=keys.d=keys.w=keys.s=0};
+bt.onpointerdown=e=>{const k=e.target.dataset.k;if(!k)return;e.preventDefault();e.target.setPointerCapture(e.pointerId);if(k==='shift')keys.shift=1;else{const o={key:k};dispatchEvent(new KeyboardEvent('keydown',o));dispatchEvent(new KeyboardEvent('keyup',o))}};
+bt.onpointerup=bt.onpointercancel=()=>{keys.shift=0};
+$('slots').onclick=e=>{const s=e.target.closest('.slot');if(!s||state!=='play')return;const i=[...$('slots').children].indexOf(s);if(i===P.sel)use();else{P.sel=i;slotsUI()}};
+$('pz').onclick=()=>dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
 $('dif').onclick=e=>{const k=e.target.dataset.d;if(!k)return;DF={...DIFS[k],k};[...$('dif').children].forEach(b=>b.classList.toggle('on',b.dataset.d===k))};
 
 function follow(e,t,sp,dt){const[tx,ty]=ctr(t),dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy);if(d>2){e.x+=dx/d*Math.min(sp*dt,d);e.y+=dy/d*Math.min(sp*dt,d);e.a=la(e.a,Math.atan2(dy,dx),Math.min(1,dt*10))}}
@@ -273,7 +292,7 @@ function drawMap(){
   mx.fillStyle='#ffc266';mx.beginPath();mx.arc(px,py,ts*.6,0,7);mx.fill();
 }
 function hud(){
-  $('hp').style.width=P.hp+'%';$('bt').style.width=P.bat+'%';$('en').style.width=P.en+'%';
+  $('hp').style.width=P.hp+'%';$('bt').style.width=P.bat+'%';$('tc').style.visibility=state==='play'||state==='pause'?'visible':'hidden';$('en').style.width=P.en+'%';
   const t=Math.ceil(timeLeft);$('time').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('time').classList.toggle('low',t<=20);
   $('obj').textContent=scanT>0?'Scan active: '+Math.ceil(scanT)+'s left':alert>.3&&state==='play'?'The tiger is close. Keep moving.':P.slots.includes('rope')?'You have a rope. Get within reach of the robber.':'Find the robber. Grab a rope first.';
 }
